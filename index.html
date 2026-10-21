@@ -328,6 +328,7 @@ function closeMobileMenu(){
           <div class="bullet">Redesigned static server binding into dynamic clustering (Apache Helix, Zookeeper), eliminating 100% of manual reconfiguration.</div>
           <div class="bullet">Cut release/upgrade downtime from 2 hours to near-zero with zero service restarts.</div>
           <div class="bullet">Built support for a passive hedging algorithm across independent, multi-venue order-placement algorithms.</div>
+          <div class="bullet">Architected and delivered BRCM, a greenfield automated risk-hedging platform in Java built on a pluggable, strategy-driven execution engine.</div>
         </div>
       </div>
     </div>
@@ -352,6 +353,14 @@ function closeMobileMenu(){
         </div>
       </div>
       <div class="card">
+        <div class="wk-title">BRCM &mdash; Automated Risk-Hedging Platform</div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+          <div class="bullet">Architected and delivered BRCM, a greenfield, high-throughput automated risk-hedging platform in Java, replacing legacy manual workflows with a pluggable, strategy-driven execution engine that processes high-frequency exposure streams.</div>
+          <div class="bullet">Re-architected the state-management layer from a combinatorial O(N &times; M) memory model to lazy, on-demand position materialization, keeping memory flat and per-cycle processing constant-time at any scale; built an idempotent transaction pipeline with live-position pricing, transactional invariants, and optimistic locking to eliminate race conditions and stale-state execution.</div>
+          <div class="bullet">Designed a timezone-agnostic event-processing and currency-roll framework for deterministic same-session risk settlement, and built operational telemetry (warehouse inspection, automated diagnostics, failure isolation) that cut incident triage from hours of log analysis to a single dashboard.</div>
+        </div>
+      </div>
+      <div class="card">
         <div class="wk-title">Trade Persistence Reliability and Audit Recovery</div>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
           <div class="bullet">Built an asynchronous, distributed trade-persistence pipeline using RabbitMQ, decoupling low-latency trade processing from database writes.</div>
@@ -366,7 +375,7 @@ function closeMobileMenu(){
           <div class="bullet">Built cluster lifecycle utilities (circuit breaker, active-warehouse caching, alert configuration service), cutting integration-test cycle time from hours to minutes.</div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="grid-column:1 / -1;">
         <div class="wk-title">Real-Time Provision Monitoring and Snapshot Consistency</div>
         <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
           <div class="bullet">Designed a three-layer drift-detection system &mdash; broadcast-on-write updates, version-tagged snapshots, and periodic reconciliation &mdash; to detect and recover from stale provision data across all web servers.</div>
