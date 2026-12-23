@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { CaseStudy } from "@/data/portfolio";
+import { useTabs } from "@/lib/tabs";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { DecisionView } from "./DecisionView";
 import { CloseButton, Drawer } from "./Drawer";
@@ -63,44 +64,16 @@ function CaseStudyView({ caseStudy, onClose }: { caseStudy: CaseStudy; onClose: 
   );
 }
 
-const STEP: Partial<Record<string, number>> = { ArrowRight: 1, ArrowLeft: -1 };
-
 function Tabs({ tabs }: { tabs: Tab[] }) {
-  const [selected, setSelected] = useState(0);
-  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const id = useId();
-
-  const select = (index: number) => {
-    setSelected(index);
-    buttons.current[index]?.focus();
-    buttons.current[index]?.closest("dialog")?.scrollTo({ top: 0 });
-  };
-
-  const onKeyDown = (event: KeyboardEvent) => {
-    const step = STEP[event.key];
-    if (step) select((selected + step + tabs.length) % tabs.length);
-    else if (event.key === "Home") select(0);
-    else if (event.key === "End") select(tabs.length - 1);
-    else return;
-    event.preventDefault();
-  };
+  const { selected, list, tab, panel } = useTabs(tabs.length);
 
   return (
     <>
-      <div role="tablist" aria-label="Case study" onKeyDown={onKeyDown} className="sticky top-0 z-1 mt-4 flex gap-x-4 bg-ground px-5 sm:gap-x-7 sm:px-8">
+      <div {...list} aria-label="Case study" className="sticky top-0 z-1 mt-4 flex gap-x-4 bg-ground px-5 sm:gap-x-7 sm:px-8">
         {tabs.map(({ label, more }, index) => (
           <button
             key={label}
-            ref={(button) => {
-              buttons.current[index] = button;
-            }}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${index}`}
-            aria-controls={`${id}-panel`}
-            aria-selected={index === selected}
-            tabIndex={index === selected ? 0 : -1}
-            onClick={() => select(index)}
+            {...tab(index)}
             className="border-b-3 border-transparent py-3 text-[0.9375rem] font-semibold whitespace-nowrap text-muted -outline-offset-2 hover:text-ink aria-selected:border-ink aria-selected:text-ink"
           >
             {label}
@@ -108,7 +81,7 @@ function Tabs({ tabs }: { tabs: Tab[] }) {
           </button>
         ))}
       </div>
-      <div role="tabpanel" tabIndex={0} id={`${id}-panel`} aria-labelledby={`${id}-tab-${selected}`} className="px-5 pt-7 pb-14 -outline-offset-2 sm:px-8">
+      <div {...panel} className="px-5 pt-7 pb-14 -outline-offset-2 sm:px-8">
         {tabs[selected]?.panel}
       </div>
     </>
