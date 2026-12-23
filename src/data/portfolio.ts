@@ -6,6 +6,9 @@
  * that still has one, so a half-written slot can never go live.
  */
 
+import type { StaticImageData } from "next/image";
+import portrait from "./portrait.webp";
+
 /* ------------------------------------------------------------------ Types */
 
 export type Domain = "FX trading" | "Payments";
@@ -89,6 +92,8 @@ export interface Profile {
 }
 
 export interface About {
+  /** Optional. To change it, replace src/data/portrait.webp and update the description. */
+  portrait?: { image: StaticImageData; alt: string };
   /** One entry per paragraph. */
   summary: string[];
   /** Oldest first. The trail climbs from one stop to the next, and starts on the last. */
@@ -110,8 +115,6 @@ export interface Stop {
 export interface Metric {
   value: string;
   label: string;
-  /** Extra line shown in Deep dive. */
-  how: string;
   caseId: CaseId;
 }
 
@@ -127,7 +130,7 @@ export interface CaseStudy {
   company: string;
   domain: Domain;
   layers: Layer[];
-  /** One sentence for the 30s scan. */
+  /** One sentence for the card. */
   outcome: string;
   metric?: { value: string; label: string };
   results: string[];
@@ -247,6 +250,10 @@ const profile: Profile = {
 };
 
 const about: About = {
+  portrait: {
+    image: portrait,
+    alt: "Graffiti-style portrait of Nikhil Chhabra, smiling, in glasses and a suit, with curly braces sprayed on either side",
+  },
   summary: [
     "I'm Nikhil, a backend engineer in Bengaluru. Most of what I've built is about what happens when something breaks: servers that take over from each other, trades that still get saved, and payment webhooks that can safely arrive twice.",
     "Away from work, it's badminton, the gym, cooking, bike rides, trekking and travel.",
@@ -314,25 +321,21 @@ const metrics: Metric[] = [
   {
     value: "6,000 TPS",
     label: "at 10–20 ms on the FX trade path",
-    how: "Database writes were moved off the trade path and onto clustered servers.",
     caseId: "persistence",
   },
   {
     value: "Near zero",
     label: "upgrade downtime, down from 2 hours",
-    how: "When a server stops, its queues move to the others with no manual change.",
     caseId: "clustering",
   },
   {
     value: "2,500+ TPS",
     label: "of payment webhooks at Visa",
-    how: "Delivery is at least once, and handling a repeat changes nothing.",
     caseId: "payment-notifications",
   },
   {
     value: "15 minutes",
     label: "to set up a merchant at Visa, down from days",
-    how: "Merchants configure payment methods themselves, and changes apply in real time.",
     caseId: "merchant-onboarding",
   },
 ];
