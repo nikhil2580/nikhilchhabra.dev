@@ -25,7 +25,9 @@ export function Drawer({ open, onClose, label, width, children }: DrawerProps) {
       aria-label={label}
       className="drawer"
       style={{ "--drawer-width": width } as CSSProperties}
-      onClose={onClose}
+      onClose={() => {
+        if (!dialog.current?.open) onClose(); // arrives a frame late, by when it may have been reopened
+      }}
       onClick={(event) => {
         if (event.target === dialog.current) onClose(); // the backdrop
       }}
