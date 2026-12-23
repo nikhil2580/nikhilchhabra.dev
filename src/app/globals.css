@@ -160,9 +160,27 @@
   }
 }
 
+/* Uncovers the trail in "My journey" from left to right while it scrolls into view. */
+@keyframes walk {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  .walk {
+    animation: walk linear both;
+    animation-timeline: view();
+    animation-range: entry 75% contain 25%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::backdrop {
+    animation: none !important;
     transition: none !important;
   }
 }
