@@ -1,3 +1,5 @@
+import { About } from "@/components/About";
+import { BeyondWork } from "@/components/BeyondWork";
 import { CaseDrawer } from "@/components/CaseDrawer";
 import { CaseStudies } from "@/components/CaseStudies";
 import { ContactDrawer, Footer } from "@/components/Contact";
@@ -22,11 +24,13 @@ export default function Page() {
       <Header />
       <main id="main">
         <Hero />
+        <About />
         <CaseStudies />
         <TradeOffs />
         <Skills />
         <Experience />
         <Notes />
+        <BeyondWork />
       </main>
       <Footer />
       <CaseDrawer />

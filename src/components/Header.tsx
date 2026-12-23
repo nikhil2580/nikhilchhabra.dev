@@ -5,11 +5,13 @@ import { ModeToggle } from "./ModeToggle";
 import { usePortfolio } from "./PortfolioProvider";
 
 const SECTIONS = [
+  ["#about", "About"],
   ["#work", "Case studies"],
   ["#decisions", "How I decide"],
   ["#skills", "Skills"],
   ["#experience", "Experience"],
   ["#recognition", "Recognition"],
+  ["#beyond", "Beyond work"],
 ] as const;
 
 const links = SECTIONS.map(([href, label]) => (
@@ -28,7 +30,7 @@ export function Header() {
           <a href="#top" className="mr-auto text-lg leading-tight font-bold tracking-tight sm:whitespace-nowrap">
             {data.profile.name}
           </a>
-          <nav aria-label="Sections" className="mr-1 hidden gap-4 text-[0.9375rem] lg:flex xl:mr-3 xl:gap-5">
+          <nav aria-label="Sections" className="mr-3 hidden gap-4.5 text-[0.9375rem] xl:flex">
             {links}
           </nav>
           <ModeToggle />
@@ -48,7 +50,7 @@ export function Header() {
           </button>
         </div>
       </header>
-      <nav aria-label="Sections" className="flex gap-5 overflow-x-auto px-4 pt-1 pb-3 text-[0.9375rem] lg:hidden">
+      <nav aria-label="Sections" className="flex gap-5 overflow-x-auto px-4 pt-1 pb-3 text-[0.9375rem] xl:hidden">
         {links}
       </nav>
     </>
