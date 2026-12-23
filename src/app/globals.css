@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* "deep:" styles apply in the Staff reviewer / Deep dive reading mode. */
-@custom-variant deep (&:where([data-mode="deep"] *));
-
 /* Black, white and steel. Red is kept for one meaning only: something has failed. */
 :root {
   color-scheme: light dark;
@@ -38,7 +35,6 @@
   --color-on-band: var(--on-band);
   --color-on-band-muted: var(--on-band-muted);
   --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 
 @layer base {
@@ -80,15 +76,6 @@
   :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
-  }
-}
-
-/* Reading text. Deep dive switches it from the headline grotesque to a long-read serif. */
-@utility voice {
-  [data-mode="deep"] & {
-    font-family: var(--font-serif);
-    font-size: 1.12em;
-    line-height: 1.5;
   }
 }
 
