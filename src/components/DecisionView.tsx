@@ -19,7 +19,7 @@ export function DecisionView({ decision }: { decision: Decision }) {
           return (
             <OptionCard key={option.name} option={option} status={isWinner ? "Wins in this case" : "Turned down"} isWinner={isWinner}>
               <p className="mt-5 text-sm opacity-80">I'd pick this if</p>
-              <p className="voice mt-0.5">
+              <p className="mt-0.5">
                 <Slot>{option.wouldWinIf}</Slot>
               </p>
               <button
@@ -34,7 +34,7 @@ export function DecisionView({ decision }: { decision: Decision }) {
           );
         })}
       </div>
-      <p aria-live="polite" className="voice mt-4 max-w-[64ch]">
+      <p aria-live="polite" className="mt-4 max-w-[64ch]">
         {winner ? `Then I'd go with "${winner.name}" instead.` : <Slot>{because}</Slot>}
       </p>
     </>
@@ -55,7 +55,7 @@ function OptionCard({ option, status, isWinner, children }: OptionCardProps) {
       <h4 className="mt-0.5 text-lg leading-snug font-bold tracking-tight">
         <Slot>{option.name}</Slot>
       </h4>
-      <dl className="voice mt-4 grid gap-3 [&_dt]:font-sans [&_dt]:text-sm [&_dt]:opacity-80">
+      <dl className="mt-4 grid gap-3 [&_dt]:text-sm [&_dt]:opacity-80">
         <div>
           <dt>Gives</dt>
           <dd>

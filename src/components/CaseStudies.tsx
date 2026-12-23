@@ -3,7 +3,6 @@
 import type { CaseStudy } from "@/data/portfolio";
 import { usePortfolio, type Filters } from "./PortfolioProvider";
 import { Section } from "./Section";
-import { Slot } from "./Slot";
 import { useSkillNames } from "./Skills";
 
 const matches = (caseStudy: CaseStudy, { domain, layer, skill }: Filters) =>
@@ -100,9 +99,7 @@ function FilterGroup<T extends string>({ label, options, value, count, onChange 
 function CaseCard({ caseStudy }: { caseStudy: CaseStudy }) {
   const { openCase } = usePortfolio();
   const skillNames = useSkillNames();
-  const { id, title, company, domain, outcome, metric, skills, constraints, decisions, failures } = caseStudy;
-  const [decision] = decisions;
-  const [failure] = failures;
+  const { id, title, company, domain, outcome, metric, skills } = caseStudy;
 
   return (
     <article className="group relative flex w-full flex-col bg-panel p-5 transition-colors hover:bg-panel-strong sm:p-7">
@@ -119,34 +116,7 @@ function CaseCard({ caseStudy }: { caseStudy: CaseStudy }) {
           {title}
         </button>
       </h3>
-      <p className="voice mt-3 max-w-[56ch]">{outcome}</p>
-
-      <dl className="voice mt-5 hidden gap-3 deep:grid [&_dt]:font-sans [&_dt]:text-sm [&_dt]:text-muted">
-        {constraints[0] && (
-          <div>
-            <dt>Hard limit</dt>
-            <dd>
-              <Slot>{constraints[0]}</Slot>
-            </dd>
-          </div>
-        )}
-        {decision && (
-          <div>
-            <dt>Decision</dt>
-            <dd>
-              <Slot>{decision.question}</Slot>
-            </dd>
-          </div>
-        )}
-        {failure && (
-          <div>
-            <dt className="!text-fail">When it breaks</dt>
-            <dd>
-              <Slot>{failure.when}</Slot>
-            </dd>
-          </div>
-        )}
-      </dl>
+      <p className="mt-3 max-w-[56ch]">{outcome}</p>
 
       <div className="mt-auto pt-6">
         {metric && (

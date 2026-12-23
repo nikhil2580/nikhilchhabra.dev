@@ -94,11 +94,11 @@ function Problem({ caseStudy }: { caseStudy: CaseStudy }) {
 
   return (
     <div className="grid gap-10">
-      <p className="voice max-w-[60ch] text-xl leading-normal">{problem}</p>
+      <p className="max-w-[60ch] text-xl leading-normal">{problem}</p>
       <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
         <section>
           <h3 className="text-xl">What it had to respect</h3>
-          <ul className="voice mt-3 grid list-disc gap-2 pl-5 marker:text-line">
+          <ul className="mt-3 grid list-disc gap-2 pl-5 marker:text-line">
             {constraints.map((constraint) => (
               <li key={constraint}>
                 <Slot>{constraint}</Slot>
@@ -108,7 +108,7 @@ function Problem({ caseStudy }: { caseStudy: CaseStudy }) {
         </section>
         <section>
           <h3 className="text-xl">What changed</h3>
-          <ul className="voice mt-3 grid list-disc gap-2 pl-5 marker:text-line">
+          <ul className="mt-3 grid list-disc gap-2 pl-5 marker:text-line">
             {results.map((result) => (
               <li key={result}>{result}</li>
             ))}
@@ -121,7 +121,7 @@ function Problem({ caseStudy }: { caseStudy: CaseStudy }) {
           {skills.map(({ id, use }) => (
             <div key={id}>
               <dt className="font-semibold">{skillNames.get(id)}</dt>
-              {use && <dd className="voice text-muted">{use}</dd>}
+              {use && <dd className="text-muted">{use}</dd>}
             </div>
           ))}
         </dl>
@@ -139,7 +139,7 @@ function Failures({ caseStudy }: { caseStudy: CaseStudy }) {
             <span className="block text-sm text-fail">When</span>
             <Slot>{when}</Slot>
           </dt>
-          <dd className="voice bg-panel p-5">
+          <dd className="bg-panel p-5">
             <span className="block font-sans text-sm text-muted">Then</span>
             <Slot>{then}</Slot>
           </dd>

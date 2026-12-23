@@ -1,11 +1,11 @@
 "use client";
 
 import { toggleTheme } from "@/lib/preferences";
-import { ModeToggle } from "./ModeToggle";
 import { usePortfolio } from "./PortfolioProvider";
 
 const SECTIONS = [
   ["#about", "About"],
+  ["#journey", "Journey"],
   ["#work", "Case studies"],
   ["#decisions", "How I decide"],
   ["#skills", "Skills"],
@@ -27,13 +27,12 @@ export function Header() {
     <>
       <header className="sticky top-0 z-10 bg-ground">
         <div className="wrap flex h-16 items-center gap-2 sm:gap-3">
-          <a href="#top" className="mr-auto text-lg leading-tight font-bold tracking-tight sm:whitespace-nowrap">
+          <a href="#top" className="mr-auto text-lg font-bold tracking-tight whitespace-nowrap">
             {data.profile.name}
           </a>
           <nav aria-label="Sections" className="mr-3 hidden gap-4.5 text-[0.9375rem] xl:flex">
             {links}
           </nav>
-          <ModeToggle />
           <button
             type="button"
             onClick={toggleTheme}
@@ -45,7 +44,7 @@ export function Header() {
               <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
             </svg>
           </button>
-          <button type="button" onClick={openContact} className="btn min-h-10 max-sm:hidden">
+          <button type="button" onClick={openContact} className="btn min-h-10">
             Contact
           </button>
         </div>

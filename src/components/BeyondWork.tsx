@@ -21,7 +21,7 @@ export function BeyondWork() {
                 {name}
               </a>
             </h4>
-            <p className="voice mt-2 text-muted">{summary}</p>
+            <p className="mt-2 text-muted">{summary}</p>
           </li>
         ))}
       </ul>

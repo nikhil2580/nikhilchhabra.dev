@@ -44,7 +44,7 @@ export function Notes() {
             <p className="mt-1.5 text-muted">
               {type}, <Slot>{where}</Slot>
             </p>
-            <p className="voice mt-2">
+            <p className="mt-2">
               <Slot>{summary}</Slot>
             </p>
           </li>
