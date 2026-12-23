@@ -100,7 +100,7 @@ function Proof({ use, children }: { use: string | undefined; children: ReactNode
   return (
     <li>
       {children}
-      {use && <p className="voice mt-0.5 text-muted">{use}</p>}
+      {use && <p className="mt-0.5 text-muted">{use}</p>}
     </li>
   );
 }

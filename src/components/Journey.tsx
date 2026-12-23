@@ -109,7 +109,7 @@ export function Journey() {
                 {stop.period}, {stop.place}
               </p>
               <h3 className="mt-2 text-3xl md:text-4xl">{stop.title}</h3>
-              <p className="voice mt-4 max-w-[54ch] text-lg">{stop.story}</p>
+              <p className="mt-4 max-w-[54ch] text-lg">{stop.story}</p>
             </div>
             <div className="grid content-start gap-8">
               <ul className="flex flex-wrap gap-x-10 gap-y-5">

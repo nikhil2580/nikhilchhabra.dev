@@ -11,7 +11,7 @@ export function ArchitectureDiagram({ diagram }: { diagram: Diagram }) {
 
   return (
     <figure>
-      <figcaption className="voice max-w-[60ch] text-lg">{diagram.caption}</figcaption>
+      <figcaption className="max-w-[60ch] text-lg">{diagram.caption}</figcaption>
       <div className="mt-5 bg-panel p-3 sm:p-6">
         <Drawing diagram={diagram} direction="row" selected={selected} onSelect={setSelected} className="hidden lg:block" />
         <Drawing diagram={diagram} direction="column" selected={selected} onSelect={setSelected} className="mx-auto max-w-sm lg:hidden" />
@@ -126,13 +126,13 @@ function Details({ diagram, selected }: { diagram: Diagram; selected: Selection 
           <p className="text-lg font-bold">
             {nameOf(selected.edge.from)} {selected.edge.both ? "↔" : "→"} {nameOf(selected.edge.to)}
           </p>
-          <p className="voice mt-1 first-letter:uppercase">{selected.edge.detail ?? selected.edge.label}</p>
+          <p className="mt-1 first-letter:uppercase">{selected.edge.detail ?? selected.edge.label}</p>
         </>
       )}
       {selected && "node" in selected && (
         <>
           <p className="text-lg font-bold">{selected.node.label}</p>
-          <p className="voice mt-1 max-w-[60ch]">{selected.node.detail}</p>
+          <p className="mt-1 max-w-[60ch]">{selected.node.detail}</p>
           <ul className="mt-3 grid gap-x-8 gap-y-1 text-[0.9375rem] text-muted sm:grid-cols-2">
             {diagram.edges
               .filter(({ from, to }) => from === selected.node.id || to === selected.node.id)

@@ -1,6 +1,5 @@
 "use client";
 
-import { useReadingMode } from "@/lib/preferences";
 import { DecisionView } from "./DecisionView";
 import { usePortfolio } from "./PortfolioProvider";
 import { Section } from "./Section";
@@ -8,7 +7,6 @@ import { Slot } from "./Slot";
 
 export function TradeOffs() {
   const { data, openCase } = usePortfolio();
-  const mode = useReadingMode();
   const decisions = data.caseStudies.flatMap((caseStudy) => caseStudy.decisions.map((decision) => ({ caseStudy, decision })));
 
   return (
@@ -21,8 +19,7 @@ export function TradeOffs() {
       <ul className="grid gap-2">
         {decisions.map(({ caseStudy, decision }, index) => (
           <li key={`${caseStudy.id}-${index}`}>
-            {/* The key resets which ones are open when the reading mode changes. */}
-            <details key={mode} open={mode === "deep" && index === 0} className="group bg-ground">
+            <details className="group bg-ground">
               <summary className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 p-5 sm:px-7">
                 <h3 className="text-lg leading-snug sm:text-xl">
                   <Slot>{decision.question}</Slot>
