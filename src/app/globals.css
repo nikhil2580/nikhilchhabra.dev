@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* "deep:" styles apply in the Staff reviewer / Deep dive reading mode. */
+@custom-variant deep (&:where([data-mode="deep"] *));
+
+/* Black, white and steel. Red is kept for one meaning only: something has failed. */
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#ffffff, #14171a);
+  --panel: light-dark(#e6eaed, #20252a);
+  --panel-strong: light-dark(#d6dce1, #2c3339);
+  --line: light-dark(#b4bec6, #4a555e);
+  --ink: light-dark(#0f1214, #f2f4f5);
+  --muted: light-dark(#475059, #b1bbc3);
+  --fail: light-dark(#b81a0a, #ff7a69);
+  --fail-soft: light-dark(#fbe1dd, #45201b);
+  --band: light-dark(#0f1214, #080a0b);
+  --on-band: #ffffff;
+  --on-band-muted: #b6c0c8;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-fail: var(--fail);
+  --color-fail-soft: var(--fail-soft);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    scroll-padding-top: 5rem;
+    /* keepInPlace() in lib/preferences.ts does this job in every browser. */
+    overflow-anchor: none;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary,
+  label {
+    cursor: pointer;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Reading text. Deep dive switches it from the headline grotesque to a long-read serif. */
+@utility voice {
+  [data-mode="deep"] & {
+    font-family: var(--font-serif);
+    font-size: 1.12em;
+    line-height: 1.5;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  border-radius: 3px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--ground);
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@utility btn-quiet {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+@utility text-link {
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(var(--drawer-width), 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ground);
+  color: var(--ink);
+  translate: 100% 0;
+  transition:
+    translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+.drawer[open] {
+  translate: 0 0;
+}
+.drawer::backdrop {
+  background: rgb(8 10 11 / 0.55);
+}
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::backdrop {
+    transition: none !important;
+  }
+}
