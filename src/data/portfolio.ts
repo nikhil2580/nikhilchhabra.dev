@@ -64,12 +64,14 @@ export type SkillId =
 
 export interface Portfolio {
   profile: Profile;
+  about: About;
   /** Three or four work best. */
   metrics: Metric[];
   caseStudies: CaseStudy[];
   skillGroups: SkillGroup[];
   roles: Role[];
   notes: Note[];
+  beyondWork: BeyondWork;
 }
 
 export interface Profile {
@@ -84,6 +86,25 @@ export interface Profile {
   resume: string;
   /** Address of the live site, used for link previews. */
   site: string;
+}
+
+export interface About {
+  /** One entry per paragraph. */
+  summary: string[];
+  /** Oldest first. The trail climbs from one stop to the next, and starts on the last. */
+  journey: Stop[];
+}
+
+export interface Stop {
+  year: string;
+  /** Short enough to fit on the trail. */
+  name: string;
+  title: string;
+  period: string;
+  place: string;
+  story: string;
+  numbers: { value: string; label: string }[];
+  cases: CaseId[];
 }
 
 export interface Metric {
@@ -188,6 +209,25 @@ export interface Note {
   url?: string;
 }
 
+export interface BeyondWork {
+  projects: SideProject[];
+  activities: Activity[];
+}
+
+export interface SideProject {
+  name: string;
+  summary: string;
+  url: string;
+  /** Drawn in components/Drawings.tsx. */
+  drawing: "btree" | "uml" | "wheel";
+}
+
+export interface Activity {
+  name: string;
+  /** Drawn in components/Drawings.tsx. */
+  icon: "shuttlecock" | "dumbbell" | "pot" | "bicycle" | "mountain" | "suitcase";
+}
+
 /* ---------------------------------------------------------------- Content */
 
 const profile: Profile = {
@@ -204,6 +244,70 @@ const profile: Profile = {
   ],
   resume: "Nikhil_Chhabra_Resume.pdf",
   site: "https://nikhil2580.github.io/nikhilchhabra.dev/",
+};
+
+const about: About = {
+  summary: [
+    "I'm Nikhil, a backend engineer in Bengaluru. Most of what I've built is about what happens when something breaks: servers that take over from each other, trades that still get saved, and payment webhooks that can safely arrive twice.",
+    "Away from work, it's badminton, the gym, cooking, bike rides, trekking and travel.",
+  ],
+  journey: [
+    {
+      year: "2018",
+      name: "NSIT",
+      title: "Campus",
+      period: "2018 – 2022",
+      place: "Delhi",
+      story:
+        "Four years of Information Technology at Netaji Subhas Institute of Technology. On the side, I wrote a bot that signed in and joined Google Meet classes on schedule.",
+      numbers: [{ value: "8.39", label: "CGPA out of 10" }],
+      cases: [],
+    },
+    {
+      year: "2021",
+      name: "Intern",
+      title: "First summer at Visa",
+      period: "May – Jul 2021",
+      place: "Bengaluru",
+      story:
+        "An internship building tools for other developers: a framework that turns custom rules into checks on every Jenkins build, and automated SDK generation.",
+      numbers: [
+        { value: "100", label: "development days saved" },
+        { value: "6", label: "platforms with generated SDKs" },
+      ],
+      cases: [],
+    },
+    {
+      year: "2022",
+      name: "Visa",
+      title: "Payments at scale",
+      period: "Jun 2022 – Dec 2025",
+      place: "Bengaluru",
+      story:
+        "Back at Visa full time, building payment orchestration, provider gateways, webhooks and merchant setup. Along the way came the Star Award, the Exceptional Achievers Award and 9th place out of 190 teams in the company hackathon.",
+      numbers: [
+        { value: "150+", label: "payment methods" },
+        { value: "40%", label: "less code per integration" },
+        { value: "4", label: "engineers mentored" },
+      ],
+      cases: ["payment-notifications", "altpay", "merchant-onboarding", "unified-gateway"],
+    },
+    {
+      year: "2025",
+      name: "Integral",
+      title: "Leading in FX trading",
+      period: "Dec 2025 – now",
+      place: "Bengaluru",
+      story:
+        "Now I work on the risk and hedging platform behind FX trading. I lead design and delivery for a squad of three or four engineers, and handle production on-call.",
+      numbers: [
+        { value: "10K+", label: "risk warehouses" },
+        { value: "250+", label: "automated tests" },
+        { value: "2", label: "engineers mentored" },
+      ],
+      cases: ["clustering", "persistence", "order-recovery", "position-hedging", "passive-hedging", "drift-detection"],
+    },
+  ],
 };
 
 const metrics: Metric[] = [
@@ -1362,4 +1466,35 @@ const notes: Note[] = [
   },
 ];
 
-export const portfolio: Portfolio = { profile, metrics, caseStudies, skillGroups, roles, notes };
+const beyondWork: BeyondWork = {
+  projects: [
+    {
+      name: "How a database works",
+      summary: "Follow one SQL query through PostgreSQL, then play with simulators for joins, indexes, row versions and deadlocks.",
+      url: "https://nikhil2580.github.io/How-Database-Works/",
+      drawing: "btree",
+    },
+    {
+      name: "Design Patterns",
+      summary: "All 23 classic patterns, explained the way you'd say them out loud, each with a UML diagram and a short Java example.",
+      url: "https://nikhil2580.github.io/design-patterns/",
+      drawing: "uml",
+    },
+    {
+      name: "Habit Wheel",
+      summary: "A month of habits as one wheel, with a ring for each habit and a wedge for each day. Plain HTML, CSS and JavaScript.",
+      url: "https://nikhil2580.github.io/habbit-wheel/",
+      drawing: "wheel",
+    },
+  ],
+  activities: [
+    { name: "Badminton", icon: "shuttlecock" },
+    { name: "Gym", icon: "dumbbell" },
+    { name: "Cooking", icon: "pot" },
+    { name: "Bike rides", icon: "bicycle" },
+    { name: "Trekking", icon: "mountain" },
+    { name: "Travelling", icon: "suitcase" },
+  ],
+};
+
+export const portfolio: Portfolio = { profile, about, metrics, caseStudies, skillGroups, roles, notes, beyondWork };
